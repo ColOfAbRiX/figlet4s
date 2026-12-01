@@ -13,7 +13,7 @@ object Dependencies {
 
   lazy val CatsEffectVersion = "3.7.1"
   lazy val CatsVersion       = "2.13.0"
-  lazy val EnumeratumVersion = "1.9.8"
+  lazy val EnumeratumVersion = "1.9.9"
 
   lazy val CatsCoreDep   = "org.typelevel" %% "cats-core"   % CatsVersion
   lazy val CatsEffectDep = "org.typelevel" %% "cats-effect" % CatsEffectVersion
