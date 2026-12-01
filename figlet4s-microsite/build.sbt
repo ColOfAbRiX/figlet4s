@@ -6,7 +6,7 @@
 // The documentation snippets are compiled by mdoc against the latest released version of the
 // library, not against the development one. Bump DocsVersion at every release.
 
-lazy val DocsVersion = "0.3.2"
+lazy val DocsVersion = "1.0.0"
 
 lazy val copyApiDocsToSite = taskKey[Unit]("Copies the staged API docs into the built site")
 
