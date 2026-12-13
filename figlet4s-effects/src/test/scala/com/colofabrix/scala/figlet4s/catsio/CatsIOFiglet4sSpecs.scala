@@ -27,14 +27,17 @@ class CatsIOFiglet4sSpecs extends AnyFlatSpec with Matchers with OptionValues {
 
   it should "support loading of internal fonts in parallel" in {
     val fonts = run(Figlet4s.internalFonts)
-    val data = fonts
-      .toList
-      .take(10)
-      .flatMap(Seq.fill(10)(_))
+    
+    val data =
+      fonts
+        .toList
+        .take(10)
+        .flatMap(Seq.fill(10)(_))
 
-    val test = data.parTraverse { fontName =>
-      Figlet4s.loadFontInternal(fontName)
-    }
+    val test =
+      data.parTraverse { fontName =>
+        Figlet4s.loadFontInternal(fontName)
+      }
 
     run(test)
   }

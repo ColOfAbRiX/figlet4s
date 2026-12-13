@@ -16,12 +16,15 @@ class JavaOptionsBuilderSpecs extends AnyFlatSpec with Matchers {
 
   it should "use the last set text" in {
     val expected = "William Shakespeare"
-    val computed = Figlet4s
-      .builder("All the world’s a stage, and all the men and women merely players.")
-      .text("They have their exits and their entrances; And one man in his time plays many parts.")
-      .text(expected)
-      .render()
-      .getValue
+    
+    val computed =
+      Figlet4s
+        .builder("All the world’s a stage, and all the men and women merely players.")
+        .text("They have their exits and their entrances; And one man in his time plays many parts.")
+        .text(expected)
+        .render()
+        .getValue
+
     computed should equal(expected)
   }
 
@@ -41,14 +44,17 @@ class JavaOptionsBuilderSpecs extends AnyFlatSpec with Matchers {
 
   it should "use the last font set" in {
     val expected = "alligator"
-    val computed = Figlet4s
-      .builder()
-      .withInternalFont("shadow")
-      .defaultFont()
-      .withInternalFont(expected)
-      .getOptions
-      .getFont
-      .name
+
+    val computed =
+      Figlet4s
+        .builder()
+        .withInternalFont("shadow")
+        .defaultFont()
+        .withInternalFont(expected)
+        .getOptions
+        .getFont
+        .name
+    
     computed should equal(expected)
   }
 
@@ -76,13 +82,16 @@ class JavaOptionsBuilderSpecs extends AnyFlatSpec with Matchers {
 
   it should "use the last set horizontal layout" in {
     val expected = HorizontalLayout.HORIZONTAL_FITTING
-    val computed = Figlet4s
-      .builder()
-      .withHorizontalLayout(HorizontalLayout.HORIZONTAL_SMUSHING)
-      .defaultHorizontalLayout()
-      .withHorizontalLayout(expected)
-      .getOptions
-      .getHorizontalLayout
+    
+    val computed =
+      Figlet4s
+        .builder()
+        .withHorizontalLayout(HorizontalLayout.HORIZONTAL_SMUSHING)
+        .defaultHorizontalLayout()
+        .withHorizontalLayout(expected)
+        .getOptions
+        .getHorizontalLayout
+        
     computed should equal(expected)
   }
 
@@ -102,13 +111,16 @@ class JavaOptionsBuilderSpecs extends AnyFlatSpec with Matchers {
 
   it should "use the last set MaxWidth" in {
     val expected = 42
-    val computed = Figlet4s
-      .builder()
-      .withMaxWidth(120)
-      .defaultMaxWidth()
-      .withMaxWidth(expected)
-      .getOptions
-      .getMaxWidth
+    
+    val computed =
+      Figlet4s
+        .builder()
+        .withMaxWidth(120)
+        .defaultMaxWidth()
+        .withMaxWidth(expected)
+        .getOptions
+        .getMaxWidth
+        
     computed should equal(expected)
   }
 
@@ -128,13 +140,16 @@ class JavaOptionsBuilderSpecs extends AnyFlatSpec with Matchers {
 
   it should "use the last set justification" in {
     val expected = Justification.CENTER
-    val computed = Figlet4s
-      .builder()
-      .withJustification(Justification.FLUSH_RIGHT)
-      .defaultJustification()
-      .withJustification(expected)
-      .getOptions
-      .getJustification
+    
+    val computed =
+      Figlet4s
+        .builder()
+        .withJustification(Justification.FLUSH_RIGHT)
+        .defaultJustification()
+        .withJustification(expected)
+        .getOptions
+        .getJustification
+        
     computed should equal(expected)
   }
 
@@ -154,13 +169,16 @@ class JavaOptionsBuilderSpecs extends AnyFlatSpec with Matchers {
 
   it should "use the last set PrintDirection" in {
     val expected = PrintDirection.RIGHT_TO_LEFT
-    val computed = Figlet4s
-      .builder()
-      .withPrintDirection(PrintDirection.LEFT_TO_RIGHT)
-      .defaultPrintDirection()
-      .withPrintDirection(expected)
-      .getOptions
-      .getPrintDirection
+    
+    val computed =
+      Figlet4s
+        .builder()
+        .withPrintDirection(PrintDirection.LEFT_TO_RIGHT)
+        .defaultPrintDirection()
+        .withPrintDirection(expected)
+        .getOptions
+        .getPrintDirection
+        
     computed should equal(expected)
   }
 

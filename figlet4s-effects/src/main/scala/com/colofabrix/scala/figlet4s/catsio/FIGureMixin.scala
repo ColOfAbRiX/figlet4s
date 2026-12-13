@@ -13,25 +13,28 @@ private[catsio] trait FIGureMixin {
      *
      * @param f The function to applied to each displayable line
      */
-    def foreachLine[A](f: String => A): IO[Unit] = IO {
-      self.cleanLines.foreach(_.foreach(f))
-    }
+    def foreachLine[A](f: String => A): IO[Unit] =
+      IO {
+        self.cleanLines.foreach(_.foreach(f))
+      }
 
     /**
      * Print the FIGure to standard output
      */
-    def print(): IO[Unit] = IO {
-      self.cleanLines.foreach(_.foreach(System.out.println))
-    }
+    def print(): IO[Unit] =
+      IO {
+        self.cleanLines.foreach(_.foreach(System.out.println))
+      }
 
     /**
      * The figure as a collection of String, one String per displayable line
      *
      * @return A collection of strings, each containing a displayable line
      */
-    def asSeq(): IO[Seq[String]] = IO.pure {
-      self.cleanLines.flatMap(_.value)
-    }
+    def asSeq(): IO[Seq[String]] =
+      IO.pure {
+        self.cleanLines.flatMap(_.value)
+      }
 
     /**
      * The figure as single String and newline characters

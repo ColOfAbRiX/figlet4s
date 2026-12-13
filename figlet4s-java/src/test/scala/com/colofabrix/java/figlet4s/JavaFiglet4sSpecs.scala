@@ -15,10 +15,12 @@ class JavaFiglet4sSpecs extends AnyFlatSpec with Matchers {
   }
 
   it should "load all internal fonts successfully" in {
-    val loadingErrors = for {
-      fonts <- CollectionConverters.ListHasAsScala(Figlet4s.internalFonts).asScala
-      error <- interpretResult(fonts)(Try(Figlet4s.loadFontInternal(fonts)))
-    } yield error
+    val loadingErrors =
+      for {
+        fonts <- CollectionConverters.ListHasAsScala(Figlet4s.internalFonts).asScala
+        error <- interpretResult(fonts)(Try(Figlet4s.loadFontInternal(fonts)))
+      } yield error
+      
     loadingErrors shouldBe empty
   }
 

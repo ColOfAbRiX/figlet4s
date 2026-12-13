@@ -100,8 +100,8 @@ import scala.annotation.tailrec
  *   with the decision of how to proceed with the algorithm.
  * - The result value of the custom merge function is an Applicative Functor.
  *
- * @param text          The text to render
- * @param options       The options of the rendering
+ * @param text The text to render
+ * @param options The options of the rendering
  */
 final private[rendering] class Rendering(options: RenderOptions) {
 
@@ -154,10 +154,8 @@ final private[rendering] class Rendering(options: RenderOptions) {
   private def merge(state: MergeLoopState): Columns =
     if (state.overlap === 0) {
       merge(state.copy(overlap = 1, partialResult = state.a ++ state.b))
-
     } else if (state.overlap > state.b.length || state.overlap > state.currentCharWidth) {
       state.partialResult
-
     } else {
       val mState = MergeState(state.overlap, state.currentCharWidth, state.appendLoopState.lastCharWidth)
 
@@ -173,9 +171,10 @@ final private[rendering] class Rendering(options: RenderOptions) {
       val merged    = mergeOverlappingSections(mState, aSections.overlap, bSections.overlap)
       val rightSide = Continue(aSections.right ++ bSections.right)
 
-      val result = (leftSide, merged, rightSide).mapN { (_, merged, right) =>
-        aSections.left ++ merged ++ right
-      }
+      val result =
+        (leftSide, merged, rightSide).mapN { (_, merged, right) =>
+          aSections.left ++ merged ++ right
+        }
 
       result match {
         case Stop                 => state.partialResult
@@ -190,12 +189,13 @@ final private[rendering] class Rendering(options: RenderOptions) {
       .zipWithIndex
       .foldLeft(Sections(Vector.empty[String], Vector.empty[String], Vector.empty[String])) {
         case (store, (column, i)) =>
-          if (i < aPoint)
+          if (i < aPoint) {
             store.copy(left = store.left :+ column)
-          else if (i >= bPoint)
+          } else if (i >= bPoint) {
             store.copy(right = store.right :+ column)
-          else
+          } else {
             store.copy(overlap = store.overlap :+ column)
+          }
       }
 
   /** Merges the two overlapping sections of two characters */
@@ -231,7 +231,7 @@ private[figlet4s] object Rendering {
   /**
    * Renders a String into a FIGure for a given FIGfont and options
    *
-   * @param text    The String to render as a FIGure
+   * @param text The String to render as a FIGure
    * @param options The RenderOptions used to render the text
    * @return A FIGure containing the rendered text following the rendering options
    */
@@ -245,12 +245,12 @@ private[figlet4s] object Rendering {
 
   /** Status of the merge loop */
   final protected case class MergeLoopState(
-      a: Columns = Vector.empty,
-      b: Columns = Vector.empty,
-      overlap: Int = 0,
-      partialResult: Columns = Vector.empty,
-      currentCharWidth: Int = 0,
-      appendLoopState: AppendLoopState = AppendLoopState(),
+    a: Columns = Vector.empty,
+    b: Columns = Vector.empty,
+    overlap: Int = 0,
+    partialResult: Columns = Vector.empty,
+    currentCharWidth: Int = 0,
+    appendLoopState: AppendLoopState = AppendLoopState(),
   )
 
   /** Represents the three sections of a set of columns */

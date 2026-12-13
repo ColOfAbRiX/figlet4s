@@ -4,12 +4,12 @@ import com.colofabrix.scala.figlet4s._
 import com.colofabrix.scala.figlet4s.control.ControlFileCommand._
 
 /**
- * A FIGfont control file is a separate text file, associated with one or more FIGfonts, that indicates how to map
- * input characters into FIGfont character codes.
+ * A FIGfont control file is a separate text file, associated with one or more FIGfonts, that indicates how to map input
+ * characters into FIGfont character codes.
  */
 final case class ControlFile(
-    sections: Seq[Seq[ControlFileCommand]] = Vector.empty,
-    extended: Seq[ControlFileCommand] = Vector.empty,
+  sections: Seq[Seq[ControlFileCommand]] = Vector.empty,
+  extended: Seq[ControlFileCommand] = Vector.empty,
 )
 
 object ControlFile {
@@ -18,8 +18,8 @@ object ControlFile {
    * Creates a new ControlFile by parsing an input collection of lines representing an FLC file
    *
    * @param lines An Iterable that contains all the lines representing an FLC file that defines the ControlFile
-   * @return A [[com.colofabrix.scala.figlet4s.FigletResult FigletResult]] containing the new ControlFile or a
-   *         list of errors occurred during the creation
+   * @return A [[com.colofabrix.scala.figlet4s.FigletResult FigletResult]] containing the new ControlFile or a list of
+   *         errors occurred during the creation
    */
   def apply(lines: Iterator[String]): FigletResult[ControlFile] =
     lines
@@ -65,8 +65,9 @@ object ControlFile {
   private def addSection(state: ControlFile): FigletResult[ControlFile] =
     state.copy(sections = state.sections ++ Seq.empty).valid
 
-  private def appendExtendedCommand(state: ControlFile)(
-      command: ExtendedControlFileCommand,
+  private def appendExtendedCommand(
+    state: ControlFile,
+  )(command: ExtendedControlFileCommand,
   ): FigletResult[ControlFile] =
     state.copy(extended = state.extended :+ command).valid
 

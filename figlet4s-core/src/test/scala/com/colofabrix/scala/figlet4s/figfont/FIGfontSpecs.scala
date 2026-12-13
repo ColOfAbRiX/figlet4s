@@ -25,7 +25,8 @@ class FIGfontSpecs extends AnyFlatSpec with Matchers {
     val iterator = font.allLines(false).take(150).iterator
     val computed = adaptError(FIGfont(new File("test"), iterator))
     computed should be(invalid)
-    computed.invalidValue.head should startWith("FIGcharacterError - Missing definition for required FIGlet characters:")
+    computed.invalidValue.head should
+    startWith("FIGcharacterError - Missing definition for required FIGlet characters:")
   }
 
   it should "fail if a line of the Iterator is missing" in new FontScope {
@@ -53,20 +54,24 @@ class FIGfontSpecs extends AnyFlatSpec with Matchers {
   // FIGcharacters
 
   "FIGcharacters validation" should "fail if required characters are missing" in new FontScope {
-    val iterator = font
-      .flatMapChars(false) { (char, i) =>
-        if (i == 1) Vector.empty else Vector(char)
-      }.iterator
+    val iterator =
+      font
+        .flatMapChars(false) { (char, i) =>
+          if (i == 1) Vector.empty else Vector(char)
+        }
+        .iterator
     val computed = adaptError(FIGfont(new File("test"), iterator))
     computed should be(invalid)
     computed.invalidValue.head should startWith("FIGcharacterError - Missing definition for required FIGlet")
   }
 
   it should "fail if a FIGcharacter is not valid" in new FontScope {
-    val iterator = font
-      .flatMapChars(false) { (char, i) =>
-        if (i == 1) Vector(char + "x") else Vector(char)
-      }.iterator
+    val iterator =
+      font
+        .flatMapChars(false) { (char, i) =>
+          if (i == 1) Vector(char + "x") else Vector(char)
+        }
+        .iterator
     val computed = adaptError(FIGfont(new File("test"), iterator))
     computed should be(invalid)
     computed.invalidValue.head should startWith(
@@ -84,36 +89,48 @@ class FIGfontSpecs extends AnyFlatSpec with Matchers {
   }
 
   it should "fail if the name of a tag is missing" in new FontScope {
-    val iterator = font.flatMapTagged { (char, i) =>
-      if (i == 0)
-        Vector(("  NO-BREAK SPACE" +: char.split("\n").tail).mkString("\n"))
-      else
-        Vector(char)
-    }.iterator
+    val iterator =
+      font
+        .flatMapTagged { (char, i) =>
+          if (i == 0) {
+            Vector(("  NO-BREAK SPACE" +: char.split("\n").tail).mkString("\n"))
+          } else {
+            Vector(char)
+          }
+        }
+        .iterator
     val computed = adaptError(FIGfont(new File("test"), iterator))
     computed should be(invalid)
     computed.invalidValue.head should startWith("FIGcharacterError - Couldn't convert character code ''")
   }
 
   it should "fail if the name of a tag is an invalid value" in new FontScope {
-    val iterator = font.flatMapTagged { (char, i) =>
-      if (i == 0)
-        Vector(("ABCD  NO-BREAK SPACE" +: char.split("\n").tail).mkString("\n"))
-      else
-        Vector(char)
-    }.iterator
+    val iterator =
+      font
+        .flatMapTagged { (char, i) =>
+          if (i == 0) {
+            Vector(("ABCD  NO-BREAK SPACE" +: char.split("\n").tail).mkString("\n"))
+          } else {
+            Vector(char)
+          }
+        }
+        .iterator
     val computed = adaptError(FIGfont(new File("test"), iterator))
     computed should be(invalid)
     computed.invalidValue.head should startWith("FIGcharacterError - Couldn't convert character code 'ABCD'")
   }
 
   it should "not fail if the comment of a tag is missing" in new FontScope {
-    val iterator = font.flatMapTagged { (char, i) =>
-      if (i == 0)
-        Vector(("160" +: char.split("\n").tail).mkString("\n"))
-      else
-        Vector(char)
-    }.iterator
+    val iterator =
+      font
+        .flatMapTagged { (char, i) =>
+          if (i == 0) {
+            Vector(("160" +: char.split("\n").tail).mkString("\n"))
+          } else {
+            Vector(char)
+          }
+        }
+        .iterator
     val computed = adaptError(FIGfont(new File("test"), iterator))
     computed should be(valid)
   }

@@ -76,9 +76,9 @@ private[figfont] object FIGheaderParameters {
      * @return The FullLayout that corresponds to the given numeric value
      */
     def apply(requestedSettings: Int): FigletResult[Vector[FullLayout]] =
-      if (requestedSettings < 0 || requestedSettings > 32767)
+      if (requestedSettings < 0 || requestedSettings > 32767) {
         FIGheaderError(s"OldLayout needs a value between 0 and 32767, both included: $requestedSettings").invalid
-      else {
+      } else {
         val result =
           values
             .flatMap { setting =>
@@ -94,25 +94,27 @@ private[figfont] object FIGheaderParameters {
     /**
      * The settings that belongs to Horizontal Smushing
      */
-    val horizontalSmushingRules: Vector[FullLayout] = Vector(
-      EqualCharacterHorizontalSmushing,
-      UnderscoreHorizontalSmushing,
-      HierarchyHorizontalSmushing,
-      OppositePairHorizontalSmushing,
-      BigXHorizontalSmushing,
-      HardblankHorizontalSmushing,
-    )
+    val horizontalSmushingRules: Vector[FullLayout] =
+      Vector(
+        EqualCharacterHorizontalSmushing,
+        UnderscoreHorizontalSmushing,
+        HierarchyHorizontalSmushing,
+        OppositePairHorizontalSmushing,
+        BigXHorizontalSmushing,
+        HardblankHorizontalSmushing,
+      )
 
     /**
      * The settings that belongs to Vertical Smushing
      */
-    val verticalSmushingRules: Vector[FullLayout] = Vector(
-      EqualCharacterVerticalSmushing,
-      UnderscoreVerticalSmushing,
-      HierarchyVerticalSmushing,
-      HorizontalLineVerticalSmushing,
-      VerticalLineSupersmushing,
-    )
+    val verticalSmushingRules: Vector[FullLayout] =
+      Vector(
+        EqualCharacterVerticalSmushing,
+        UnderscoreVerticalSmushing,
+        HierarchyVerticalSmushing,
+        HorizontalLineVerticalSmushing,
+        VerticalLineSupersmushing,
+      )
 
   }
 
@@ -141,13 +143,13 @@ private[figfont] object FIGheaderParameters {
      * @return The OldLayout that corresponds to the given numeric value
      */
     def apply(requestedSettings: Int): FigletResult[Vector[OldLayout]] =
-      if (requestedSettings < -1 || requestedSettings > 63)
+      if (requestedSettings < -1 || requestedSettings > 63) {
         FIGheaderError(s"OldLayout needs a value between -1 and 63, both included: $requestedSettings").invalid
-      else if (requestedSettings === -1)
+      } else if (requestedSettings === -1) {
         Vector(FullWidth).valid
-      else if (requestedSettings === 0)
+      } else if (requestedSettings === 0) {
         Vector(HorizontalFitting).valid
-      else {
+      } else {
         val result =
           values
             .withFilter(_ =!= HorizontalFitting)

@@ -5,23 +5,31 @@ import com.colofabrix.scala.figlet4s.errors._
 import scala.collection.immutable.ListMap
 
 final case class TestHeader(
-    signature: String = StandardFont.signature,
-    hardblank: String = StandardFont.hardblank,
-    height: String = StandardFont.height,
-    baseline: String = StandardFont.baseline,
-    maxLength: String = StandardFont.maxLength,
-    oldLayout: String = StandardFont.oldLayout,
-    commentLines: String = StandardFont.commentLines,
-    printDirection: String = StandardFont.printDirection,
-    fullLayout: String = StandardFont.fullLayout,
-    codetagCount: String = StandardFont.codetagCount,
+  signature: String = StandardFont.signature,
+  hardblank: String = StandardFont.hardblank,
+  height: String = StandardFont.height,
+  baseline: String = StandardFont.baseline,
+  maxLength: String = StandardFont.maxLength,
+  oldLayout: String = StandardFont.oldLayout,
+  commentLines: String = StandardFont.commentLines,
+  printDirection: String = StandardFont.printDirection,
+  fullLayout: String = StandardFont.fullLayout,
+  codetagCount: String = StandardFont.codetagCount,
 ) {
-  // format: off
-  val toList: List[String] = List(
-    signature, hardblank, height, baseline, maxLength, oldLayout,
-    commentLines, printDirection, fullLayout, codetagCount
-  )
-  // format: on
+
+  val toList: List[String] =
+    List(
+      signature,
+      hardblank,
+      height,
+      baseline,
+      maxLength,
+      oldLayout,
+      commentLines,
+      printDirection,
+      fullLayout,
+      codetagCount,
+    )
 
   def toFIGheader: FigletResult[FIGheader] =
     FIGheader(this.toLine)
@@ -30,13 +38,22 @@ final case class TestHeader(
     toList.mkString(" ").replaceFirst(" ", "")
 
   def noPrintDirection: String =
-    toList.dropRight(3).mkString(" ").replaceFirst(" ", "")
+    toList
+      .dropRight(3)
+      .mkString(" ")
+      .replaceFirst(" ", "")
 
   def noFullLayout: String =
-    toList.dropRight(2).mkString(" ").replaceFirst(" ", "")
+    toList
+      .dropRight(2)
+      .mkString(" ")
+      .replaceFirst(" ", "")
 
   def noCodetagCount: String =
-    toList.dropRight(1).mkString(" ").replaceFirst(" ", "")
+    toList
+      .dropRight(1)
+      .mkString(" ")
+      .replaceFirst(" ", "")
 
 }
 
@@ -49,10 +66,10 @@ object TestCharacter {
     SubLines(StandardFont.characters(name).split("\n").zipWithIndex.toIndexedSeq.flatMap(f.tupled))
 
   def get(
-      charName: Char,
-      lines: SubLines = getFlatMap("032")((x: String, _: Int) => Vector(x)),
-      maxWidth: Int = TestHeader().maxLength.toInt,
-      height: Int = TestHeader().height.toInt,
+    charName: Char,
+    lines: SubLines = getFlatMap("032")((x: String, _: Int) => Vector(x)),
+    maxWidth: Int = TestHeader().maxLength.toInt,
+    height: Int = TestHeader().height.toInt,
   ): FigletResult[FIGcharacter] =
     TestHeader()
       .copy(maxLength = maxWidth.toString, height = height.toString)
@@ -64,10 +81,10 @@ object TestCharacter {
 }
 
 case class TestFont(
-    header: TestHeader = TestHeader(),
-    comment: String = StandardFont.comment,
-    characters: ListMap[String, String] = StandardFont.characters,
-    codeTag: ListMap[String, String] = StandardFont.codeTag,
+  header: TestHeader = TestHeader(),
+  comment: String = StandardFont.comment,
+  characters: ListMap[String, String] = StandardFont.characters,
+  codeTag: ListMap[String, String] = StandardFont.codeTag,
 ) {
 
   def allLines(includeTags: Boolean = true): Vector[String] = {

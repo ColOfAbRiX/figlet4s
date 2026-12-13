@@ -27,16 +27,18 @@ class EitherFiglet4sSpecs extends AnyFlatSpec with Matchers with EitherMatchers 
   }
 
   it should "support loading of internal fonts in parallel" in {
-    val data = Figlet4s
-      .internalFonts
-      .value
-      .toList
-      .take(10)
-      .flatMap(Seq.fill(10)(_))
+    val data =
+      Figlet4s
+        .internalFonts
+        .value
+        .toList
+        .take(10)
+        .flatMap(Seq.fill(10)(_))
 
-    val test = data.parTraverse { fontName =>
-      IO(Figlet4s.loadFontInternal(fontName).value)
-    }
+    val test =
+      data.parTraverse { fontName =>
+        IO(Figlet4s.loadFontInternal(fontName).value)
+      }
 
     test.unsafeRunSync()
   }

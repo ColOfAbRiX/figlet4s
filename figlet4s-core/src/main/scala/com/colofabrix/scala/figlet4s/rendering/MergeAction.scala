@@ -64,9 +64,8 @@ private[figlet4s] object MergeAction {
   /**
    * Syntax on 3-tuples of actions
    */
-  implicit class MergeActionTuple3Ops[A, B, C](
-      private val tuple: (MergeAction[A], MergeAction[B], MergeAction[C]),
-  ) extends AnyVal {
+  implicit class MergeActionTuple3Ops[A, B, C](private val tuple: (MergeAction[A], MergeAction[B], MergeAction[C]))
+    extends AnyVal {
 
     def mapN[D](f: (A, B, C) => D): MergeAction[D] = {
       val ab = MergeAction.map2(tuple._1, tuple._2)((_, _))

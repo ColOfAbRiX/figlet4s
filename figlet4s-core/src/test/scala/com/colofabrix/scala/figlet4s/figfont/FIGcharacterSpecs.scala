@@ -26,26 +26,32 @@ class FIGcharacterSpecs extends AnyFlatSpec with Matchers {
   }
 
   it should "succeed treating whitespace-only lines as empty rows, like the original FIGlet" in new CharacterScope {
-    val lines = TestCharacter.flatMap { (line, i) =>
-      if (i == 1) Vector(line.replaceAll("@$", "")) else Vector(line)
-    }
+    val lines =
+      TestCharacter.flatMap { (line, i) =>
+        if (i == 1) Vector(line.replaceAll("@$", "")) else Vector(line)
+      }
+
     val computed = adaptError(TestCharacter.get('a', lines))
     computed should be(valid)
   }
 
   it should "succeed when lines terminate with more than two endmarks, like the original FIGlet" in new CharacterScope {
-    val lines = TestCharacter.flatMap { (line, i) =>
-      if (i == 1) Vector(line.replaceAll("@$", "@@@")) else Vector(line)
-    }
+    val lines =
+      TestCharacter.flatMap { (line, i) =>
+        if (i == 1) Vector(line.replaceAll("@$", "@@@")) else Vector(line)
+      }
+
     val computed = adaptError(TestCharacter.get('a', lines))
     computed should be(valid)
   }
 
   it should "fail when there are different types of endmarks" in new CharacterScope {
-    val lines = TestCharacter.flatMap { (line, i) =>
-      val newEndmark = List.fill(i % 2 + 1)(('a' + i).toChar).mkString
-      Vector(line.replaceAll("""(.)\1?$""", newEndmark))
-    }
+    val lines =
+      TestCharacter.flatMap { (line, i) =>
+        val newEndmark = List.fill(i % 2 + 1)(('a' + i).toChar).mkString
+        Vector(line.replaceAll("""(.)\1?$""", newEndmark))
+      }
+
     val computed = adaptError(TestCharacter.get('a', lines))
     computed should haveInvalid(
       "FIGcharacterError - Multiple endmarks found for character 'a' defined at line 124, only one endmark character " +
@@ -54,9 +60,11 @@ class FIGcharacterSpecs extends AnyFlatSpec with Matchers {
   }
 
   it should "succeed when a sub-character is the same as the 2-endmark" in new CharacterScope {
-    val lines = TestCharacter.flatMap { (line, _) =>
-      Vector(line.replaceAll("@+$", "@@@"))
-    }
+    val lines =
+      TestCharacter.flatMap { (line, _) =>
+        Vector(line.replaceAll("@+$", "@@@"))
+      }
+
     val computed = TestCharacter.get('a', lines)
     computed should be(valid)
   }
@@ -75,9 +83,11 @@ class FIGcharacterSpecs extends AnyFlatSpec with Matchers {
   }
 
   it should "fail if the lines are not all of the same width" in new CharacterScope {
-    val lines = TestCharacter.flatMap { (line, i) =>
-      Vector("a" * (i % 2) + line)
-    }
+    val lines =
+      TestCharacter.flatMap { (line, i) =>
+        Vector("a" * (i % 2) + line)
+      }
+      
     val computed = adaptError(TestCharacter.get('a', lines))
     computed should be(invalid)
     computed.invalidValue.head should startWith(
@@ -86,9 +96,11 @@ class FIGcharacterSpecs extends AnyFlatSpec with Matchers {
   }
 
   it should "fail if the width of the lines exceed max width" in new CharacterScope {
-    val lines = TestCharacter.flatMap { (line, _) =>
-      Vector("a" * TestHeader().maxLength.toInt + line)
-    }
+    val lines =
+      TestCharacter.flatMap { (line, _) =>
+        Vector("a" * TestHeader().maxLength.toInt + line)
+      }
+      
     val computed = adaptError(TestCharacter.get('a', lines))
     computed should be(invalid)
     computed.invalidValue.head should startWith("FIGcharacterError - Maximum character width exceeded at line 124")
@@ -102,9 +114,11 @@ class FIGcharacterSpecs extends AnyFlatSpec with Matchers {
   }
 
   it should "fail when the character height is less than the height parameter" in new CharacterScope {
-    val lines = TestCharacter.flatMap { (line, i) =>
-      if (i == 0) Vector.empty else Vector(line)
-    }
+    val lines =
+      TestCharacter.flatMap { (line, i) =>
+        if (i == 0) Vector.empty else Vector(line)
+      }
+      
     val computed = adaptError(TestCharacter.get('a', lines))
     computed should be(invalid)
     computed.invalidValue.head should startWith(
@@ -113,9 +127,11 @@ class FIGcharacterSpecs extends AnyFlatSpec with Matchers {
   }
 
   it should "fail when the character height is more than the height parameter" in new CharacterScope {
-    val lines = TestCharacter.flatMap { (line, i) =>
-      if (i == 0) Vector(line, line) else Vector(line)
-    }
+    val lines =
+      TestCharacter.flatMap { (line, i) =>
+        if (i == 0) Vector(line, line) else Vector(line)
+      }
+      
     val computed = adaptError(TestCharacter.get('a', lines))
     computed should haveInvalid(
       "FIGcharacterError - The character 'a' defined at line 124 doesn't respect the specified height of 6",

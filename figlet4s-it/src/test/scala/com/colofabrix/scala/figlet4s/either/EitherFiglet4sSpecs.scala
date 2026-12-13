@@ -14,8 +14,10 @@ class EitherFiglet4sSpecs extends AnyFlatSpec with Matchers with Figlet4sMatcher
       for {
         options  <- standardBuilder.options
         computed <- Figlet4s.renderString(standardInput, options)
-        expected = FIGure(options.font, standardInput, Vector(standardLines.toSubcolumns))
-      } yield computed should lookLike(expected)
+        expected  = FIGure(options.font, standardInput, Vector(standardLines.toSubcolumns))
+      } yield {
+        computed should lookLike(expected)
+      }
 
     computed should be(right)
   }

@@ -12,7 +12,10 @@ final case class SubLines(value: Seq[String]) extends SubElementOps[SubLines] {
 
   /** The width of this SubLines, that is the length of its longest line */
   lazy val width: Int =
-    value.map(_.length).maxOption.getOrElse(0)
+    value
+      .map(_.length)
+      .maxOption
+      .getOrElse(0)
 
   /** Transforms this SubLines representation into a SubColumns */
   lazy val toSubcolumns: SubColumns =
@@ -47,14 +50,21 @@ final case class SubColumns(value: Seq[String]) extends SubElementOps[SubColumns
 
   /** The height of this SubColumns, that is the length of its longest column */
   lazy val height: Int =
-    value.map(_.length).maxOption.getOrElse(0)
+    value
+      .map(_.length)
+      .maxOption
+      .getOrElse(0)
 
   /** Transforms this SubColumns representation into a SubLines */
   lazy val toSublines: SubLines =
     SubLines(value.transpose.map(_.mkString))
 
   override def toString: String =
-    value.map(_.toVector).transpose.map(_.mkString("|", "", "|")).mkString("\n")
+    value
+      .map(_.toVector)
+      .transpose
+      .map(_.mkString("|", "", "|"))
+      .mkString("\n")
 
 }
 

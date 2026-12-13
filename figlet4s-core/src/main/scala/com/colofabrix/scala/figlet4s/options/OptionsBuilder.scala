@@ -12,8 +12,8 @@ import scala.io.Codec
  *
  * This builder works by recording what settings a user wants to use instead of applying the setting immediately when
  * calling a method. This allows for a fail-safe behaviour when, for instance, a user wants to load a file but the file
- * is missing. Instead of receiving an exception when calling OptionsBuilder.withFont the builder will simply record
- * the desire of loading a file. The actual loading, and failure, will happen and handled when calling
+ * is missing. Instead of receiving an exception when calling OptionsBuilder.withFont the builder will simply record the
+ * desire of loading a file. The actual loading, and failure, will happen and handled when calling
  * OptionsBuilder.compile().
  *
  * To create a builder use the [[com.colofabrix.scala.figlet4s.api.Figlet4sAPI.builder()* Figlet4sAPI.builder()]]. The
@@ -163,12 +163,12 @@ final class OptionsBuilder(private[figlet4s] val actions: List[BuilderAction] = 
 private[figlet4s] object OptionsBuilder {
 
   final case class BuildData(
-      font: Option[FigletResult[FIGfont]] = None,
-      horizontalLayout: HorizontalLayout = HorizontalLayout.FontDefault,
-      justification: Justification = Justification.FontDefault,
-      maxWidth: Option[Int] = None,
-      printDirection: PrintDirection = PrintDirection.FontDefault,
-      text: String = "",
+    font: Option[FigletResult[FIGfont]] = None,
+    horizontalLayout: HorizontalLayout = HorizontalLayout.FontDefault,
+    justification: Justification = Justification.FontDefault,
+    maxWidth: Option[Int] = None,
+    printDirection: PrintDirection = PrintDirection.FontDefault,
+    text: String = "",
   )
 
   private type ActionCompiler[F[_]] = PartialFunction[(BuildData, BuilderAction), F[BuildData]]

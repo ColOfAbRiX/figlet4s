@@ -58,9 +58,7 @@ trait Figlet4sMatchers {
         for {
           ((c, e), i) <- cc.value.zip(ec.value).zipWithIndex
           result      <- columnsDiff(i, c, e, max)
-        } yield {
-          result
-        }
+        } yield result
 
       lazy val paddedDiffs = {
         val maxLength = differences.map(_.length).maxOption.getOrElse(0)
@@ -71,9 +69,11 @@ trait Figlet4sMatchers {
         SubColumns(Vector(margins) ++: paddedDiffs ++: Vector(margins))
           .toSublines
           .map { x =>
-            if (x.length > consoleWidth - 13)
+            if (x.length > consoleWidth - 13) {
               x.substring(0, consoleWidth - 13) + "..."
-            else x
+            } else {
+              x
+            }
           }
           .toString
 
@@ -88,8 +88,8 @@ trait Figlet4sMatchers {
       Either.cond(cc === ec, (), diffMessage)
     }
 
-    // Trailing blank columns are visually insignificant and the original figlet drops them entirely when a
-    // whole figure is blank, so they must not influence the comparison
+    // Trailing blank columns are visually insignificant and the original figlet drops them entirely when a whole figure
+    // is blank, so they must not influence the comparison
     private def trimBlankColumns(sub: SubColumns): SubColumns =
       SubColumns(sub.value.reverse.dropWhile(_.forall(_ == ' ')).reverse)
 
@@ -110,17 +110,20 @@ trait Figlet4sMatchers {
       val paddedC = padToLen(c)(maxLength, " ")
       val paddedE = padToLen(e)(maxLength, " ")
 
-      val result = if (e =!= c) {
-        val List(n1, n2, n3) = "%3d".format(i).toList.map(_.toString)
-        val spacer           = "+" + "|" * (e.length) + "+ "
-        Vector(
-          "|" + spacer,
-          n1 + s"-$paddedC-E",
-          n2 + spacer,
-          n3 + s"-$paddedE-C",
-          "|" + spacer,
-        )
-      } else Vector(s" -$paddedE- ")
+      val result =
+        if (e =!= c) {
+          val List(n1, n2, n3) = "%3d".format(i).toList.map(_.toString)
+          val spacer           = "+" + "|" * (e.length) + "+ "
+          Vector(
+            "|" + spacer,
+            n1 + s"-$paddedC-E",
+            n2 + spacer,
+            n3 + s"-$paddedE-C",
+            "|" + spacer,
+          )
+        } else {
+          Vector(s" -$paddedE- ")
+        }
 
       result
     }

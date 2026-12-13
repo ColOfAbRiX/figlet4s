@@ -91,15 +91,16 @@ package object figlet4s {
   /**
    * Syntax on 3-tuples of results, accumulating the errors of all sides
    */
-  implicit class FigletResultTuple3Ops[A, B, C](
-      private val tuple: (FigletResult[A], FigletResult[B], FigletResult[C]),
-  ) extends AnyVal {
+  implicit class FigletResultTuple3Ops[A, B, C](private val tuple: (FigletResult[A], FigletResult[B], FigletResult[C]))
+    extends AnyVal {
 
     def mapN[D](f: (A, B, C) => D): FigletResult[D] =
-      (tuple._1, tuple._2).tupled.flatMap {
-        case (a, b) =>
-          tuple._3.map(c => f(a, b, c))
-      }
+      (tuple._1, tuple._2)
+        .tupled
+        .flatMap {
+          case (a, b) =>
+            tuple._3.map(c => f(a, b, c))
+        }
 
     def tupled: FigletResult[(A, B, C)] =
       mapN((a, b, c) => (a, b, c))
@@ -124,14 +125,16 @@ package object figlet4s {
    * Syntax on 4-tuples of results, accumulating the errors of all sides
    */
   implicit class FigletResultTuple4Ops[A, B, C, D](
-      private val tuple: (FigletResult[A], FigletResult[B], FigletResult[C], FigletResult[D]),
+    private val tuple: (FigletResult[A], FigletResult[B], FigletResult[C], FigletResult[D]),
   ) extends AnyVal {
 
     def mapN[E](f: (A, B, C, D) => E): FigletResult[E] =
-      (tuple._1, tuple._2, tuple._3).tupled.flatMap {
-        case (a, b, c) =>
-          tuple._4.map(d => f(a, b, c, d))
-      }
+      (tuple._1, tuple._2, tuple._3)
+        .tupled
+        .flatMap {
+          case (a, b, c) =>
+            tuple._4.map(d => f(a, b, c, d))
+        }
 
     def tupled: FigletResult[(A, B, C, D)] =
       mapN((a, b, c, d) => (a, b, c, d))

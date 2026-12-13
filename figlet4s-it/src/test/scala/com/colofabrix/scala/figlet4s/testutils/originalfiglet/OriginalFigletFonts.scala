@@ -6,9 +6,10 @@ import java.io._
 import scala.collection.concurrent.TrieMap
 import scala.util.Using
 
-/** Font access is slow on network filesystems: fonts are parsed once and copied once to the local temporary
-  * directory, so both Figlet4s and the original figlet always read from a fast local disk
-  */
+/**
+ * Font access is slow on network filesystems: fonts are parsed once and copied once to the local temporary directory,
+ * so both Figlet4s and the original figlet always read from a fast local disk
+ */
 object OriginalFigletFonts {
 
   private val fontCache =
@@ -24,7 +25,8 @@ object OriginalFigletFonts {
   /** Returns a fast local copy of the file of the given FIGfont */
   def mirroredFile(font: FIGfont): File =
     fontMirror.getOrElseUpdate(
-      font.file, {
+      font.file,
+      {
         val mirror = File.createTempFile("figlet4s-font-", ".flf")
         Using.Manager { use =>
           use(new FileInputStream(font.file)).transferTo(use(new FileOutputStream(mirror)))

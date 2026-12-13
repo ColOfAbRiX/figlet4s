@@ -34,6 +34,7 @@ object errors {
     def unapply(error: FigletError): Option[String] = Some(error.getMessage)
     def apply(cause: Throwable): FigletError        = new FigletError(cause.getMessage)
     def apply(message: String): FigletError         = new FigletError(message: String)
+
     def apply(message: String, cause: Throwable): FigletError =
       new FigletError(message: String, cause: Throwable)
 
@@ -56,6 +57,7 @@ object errors {
   object FigletLoadingError {
 
     def apply(message: String): FigletLoadingError = new FigletLoadingError(message: String)
+
     def apply(message: String, cause: Throwable): FigletLoadingError =
       new FigletLoadingError(message: String, cause: Throwable)
 
@@ -83,6 +85,7 @@ object errors {
   object FIGheaderError {
 
     def apply(message: String): FIGheaderError = new FIGheaderError(message: String)
+
     def apply(message: String, cause: Throwable): FIGheaderError =
       new FIGheaderError(message: String, cause: Throwable)
 
@@ -118,6 +121,7 @@ object errors {
   object FIGFontError {
 
     def apply(message: String): FIGFontError = new FIGFontError(message: String)
+
     def apply(message: String, cause: Throwable): FIGFontError =
       new FIGFontError(message: String, cause: Throwable)
 

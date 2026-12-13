@@ -45,9 +45,9 @@ trait FigletSync[F[_]] {
   /**
    * Acquires a resource, uses it and ensures that the resource is closed after usage
    *
-   * Errors thrown by the user function are wrapped into a
-   * [[com.colofabrix.scala.figlet4s.errors.FigletLoadingError FigletLoadingError]]; errors thrown by the closing of
-   * the resource are reported raw or suppressed on the main error.
+   * Errors thrown by the user function are wrapped into a [[com.colofabrix.scala.figlet4s.errors.FigletLoadingError
+   * FigletLoadingError]]; errors thrown by the closing of the resource are reported raw or suppressed on the main
+   * error.
    */
   def withResource[R <: AutoCloseable, A](acquire: => R)(use: R => F[A]): F[A]
 

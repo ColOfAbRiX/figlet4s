@@ -23,22 +23,19 @@ private[figlet4s] object LibraryLocation {
     F.delay {
       val resources =
         Option(
-          getClass
-            .getProtectionDomain
-            .getCodeSource
-            .getLocation
-            .toURI,
+          getClass.getProtectionDomain.getCodeSource.getLocation.toURI,
         )
 
       resources match {
         case Some(resources) =>
           val file = new File(resources)
-          if (file.isDirectory)
+          if (file.isDirectory) {
             LibraryLocation.FileSystem(resources, FileSystems.getDefault.getSeparator)
-          else if (file.getName.toLowerCase(Locale.ROOT).endsWith(".jar"))
+          } else if (file.getName.toLowerCase(Locale.ROOT).endsWith(".jar")) {
             LibraryLocation.Jar(resources)
-          else
+          } else {
             LibraryLocation.Unknown
+          }
         case None =>
           LibraryLocation.Unknown
       }

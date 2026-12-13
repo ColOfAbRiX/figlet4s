@@ -22,9 +22,9 @@ object ControlFileCommand {
   /**
    * The first type of "t" command transforms characters with the code "inchar" into characters with the code "outchar".
    * The second type of "t" command transforms characters in the range "inchar1" to "inchar2" as the corresponding codes
-   * in the range "outchar1" to "outchar2". Both ranges must be of the same size. The form "number number" is
-   * equivalent to a "t" command of the first type, and is provided for compatibility with the mapping tables issued by
-   * the Unicode Consortium.
+   * in the range "outchar1" to "outchar2". Both ranges must be of the same size. The form "number number" is equivalent
+   * to a "t" command of the first type, and is provided for compatibility with the mapping tables issued by the Unicode
+   * Consortium.
    *
    * @param inchar The input character to be mapped
    * @param outchar The output character after the mapping

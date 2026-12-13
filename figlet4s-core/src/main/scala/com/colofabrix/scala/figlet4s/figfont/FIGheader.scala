@@ -7,32 +7,32 @@ import com.colofabrix.scala.figlet4s.figfont.FIGheaderParameters._
 /**
  * FIGLettering Font file header that contains raw configuration settings for the FIGfont
  *
- * A FIGheader cannot be instantiated directly as a case class but one must go through the factory methods defined
- * in the companion object [[FIGheader$ FIGheader]] that perform validation of the defining lines of the header
+ * A FIGheader cannot be instantiated directly as a case class but one must go through the factory methods defined in
+ * the companion object [[FIGheader$ FIGheader]] that perform validation of the defining lines of the header
  *
- * @param signature      The first five characters of the header, always "flf2a"
- * @param hardblank      Which sub-character is used to represent hardblanks in the FIGcharacter data, usually '$'
- * @param height         The height of every FIGcharacter
- * @param baseline       The number of lines from the baseline of a FIGcharacter to the top of the tallest FIGcharacter
- * @param maxLength      The maximum length of any line describing a FIGcharacter
- * @param oldLayout      Describes information about horizontal layout but does not include all of the information
- *                       desired by the most recent FIGdrivers
- * @param commentLines   How many lines of comments there are before the character definitions begin
+ * @param signature The first five characters of the header, always "flf2a"
+ * @param hardblank Which sub-character is used to represent hardblanks in the FIGcharacter data, usually '$'
+ * @param height The height of every FIGcharacter
+ * @param baseline The number of lines from the baseline of a FIGcharacter to the top of the tallest FIGcharacter
+ * @param maxLength The maximum length of any line describing a FIGcharacter
+ * @param oldLayout Describes information about horizontal layout but does not include all of the information desired by
+ *                  the most recent FIGdrivers
+ * @param commentLines How many lines of comments there are before the character definitions begin
  * @param printDirection Which direction the font is to be printed by default
- * @param fullLayout     Describes ALL information about horizontal and vertical layout
- * @param codetagCount   The number of code-tagged (non-required) FIGcharacter
+ * @param fullLayout Describes ALL information about horizontal and vertical layout
+ * @param codetagCount The number of code-tagged (non-required) FIGcharacter
  */
 final case class FIGheader private[figlet4s] (
-    signature: String,
-    hardblank: Char,
-    height: Int,
-    baseline: Int,
-    maxLength: Int,
-    oldLayout: Seq[OldLayout],
-    commentLines: Int,
-    printDirection: Option[PrintDirection],
-    fullLayout: Option[Seq[FullLayout]],
-    codetagCount: Option[Int],
+  signature: String,
+  hardblank: Char,
+  height: Int,
+  baseline: Int,
+  maxLength: Int,
+  oldLayout: Seq[OldLayout],
+  commentLines: Int,
+  printDirection: Option[PrintDirection],
+  fullLayout: Option[Seq[FullLayout]],
+  codetagCount: Option[Int],
 ) {
 
   /**
@@ -71,9 +71,9 @@ object FIGheader {
 
   /** Layout part of the header */
   final private case class HeaderLayout(
-      oldLayout: Seq[OldLayout],
-      commentLines: Int,
-      printDirection: Option[PrintDirection],
+    oldLayout: Seq[OldLayout],
+    commentLines: Int,
+    printDirection: Option[PrintDirection],
   )
 
   /** Tagged-characters part of the header */
@@ -83,26 +83,26 @@ object FIGheader {
    * Creates a new FLF Header from a the string representing the header
    *
    * @param line The String containing the full header of the FLF file
-   * @return A [[com.colofabrix.scala.figlet4s.FigletResult FigletResult]] containing the new FIGheader or a list
-   *         of errors occurred during the creation
+   * @return A [[com.colofabrix.scala.figlet4s.FigletResult FigletResult]] containing the new FIGheader or a list of
+   *         errors occurred during the creation
    */
-  // format: off
   def apply(line: String): FigletResult[FIGheader] = {
     val splitLine = line.split(" ").toVector
 
-    if (splitLine.lengthIs < 6)
+    if (splitLine.lengthIs < 6) {
       FIGheaderError(s"Wrong number of parameters in FLF header. Found ${splitLine.length} parameters").invalid
-    else {
-      val requiredFields = FigletResult.sequence(
-        Seq(
-          splitLine.lift(SIGNATURE_INDEX).toValid(FIGheaderError("Missing signature field in header")),
-          splitLine.lift(HEIGHT_INDEX).toValid(FIGheaderError("Missing height field in header")),
-          splitLine.lift(BASELINE_INDEX).toValid(FIGheaderError("Missing baseline field in header")),
-          splitLine.lift(MAXLENGTH_INDEX).toValid(FIGheaderError("Missing maxLength field in header")),
-          splitLine.lift(OLDLAYOUT_INDEX).toValid(FIGheaderError("Missing oldLayout field in header")),
-          splitLine.lift(COMMENTLINES_INDEX).toValid(FIGheaderError("Missing commentLines field in header")),
-        ),
-      )
+    } else {
+      val requiredFields =
+        FigletResult.sequence(
+          Seq(
+            splitLine.lift(SIGNATURE_INDEX).toValid(FIGheaderError("Missing signature field in header")),
+            splitLine.lift(HEIGHT_INDEX).toValid(FIGheaderError("Missing height field in header")),
+            splitLine.lift(BASELINE_INDEX).toValid(FIGheaderError("Missing baseline field in header")),
+            splitLine.lift(MAXLENGTH_INDEX).toValid(FIGheaderError("Missing maxLength field in header")),
+            splitLine.lift(OLDLAYOUT_INDEX).toValid(FIGheaderError("Missing oldLayout field in header")),
+            splitLine.lift(COMMENTLINES_INDEX).toValid(FIGheaderError("Missing commentLines field in header")),
+          ),
+        )
 
       requiredFields.andThen {
         case Seq(signatureField, heightField, baselineField, maxLengthField, oldLayoutField, commentLinesField) =>
@@ -110,7 +110,7 @@ object FIGheader {
 
           val identityV =
             (validateSignature(signatureText), validateHardblank(hardblankText))
-            .mapN(HeaderIdentity.apply)
+              .mapN(HeaderIdentity.apply)
 
           val dimensionsV =
             (validateHeight(heightField), validateBaseline(baselineField), validateMaxLength(maxLengthField))
@@ -122,7 +122,7 @@ object FIGheader {
               validateCommentLines(commentLinesField),
               validatePrintDirection(splitLine.lift(PRINTDIRECTION_INDEX)),
             ).mapN(HeaderLayout.apply)
-            
+
           val tagsV =
             (
               validateFullLayout(splitLine.lift(FULLLAYOUT_INDEX)),
@@ -150,7 +150,6 @@ object FIGheader {
       }
     }
   }
-  // format: on
 
   private def validateSignature(signature: String): FigletResult[String] =
     Option

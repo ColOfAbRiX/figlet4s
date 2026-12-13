@@ -68,7 +68,6 @@ package object either extends FIGureMixin with OptionsBuilderMixin {
    */
   implicit private[either] val figletSyncEither: FigletSync[FigletEither] =
     new FigletSync[FigletEither] {
-
       def pure[A](x: A): FigletEither[A] =
         Right(x)
 
@@ -76,7 +75,10 @@ package object either extends FIGureMixin with OptionsBuilderMixin {
         fa.flatMap(f)
 
       def delay[A](thunk: => A): FigletEither[A] =
-        Try(thunk).toEither.left.map(t => FigletError(t.getMessage, t): FigletException)
+        Try(thunk)
+          .toEither
+          .left
+          .map(t => FigletError(t.getMessage, t): FigletException)
 
       def raiseError[A](t: Throwable): FigletEither[A] =
         t match {
@@ -117,7 +119,6 @@ package object either extends FIGureMixin with OptionsBuilderMixin {
               case (Right(value), _)    => Right(value)
             }
           }
-
     }
 
 }

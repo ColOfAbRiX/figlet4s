@@ -63,11 +63,16 @@ private[figlet4s] object HorizontalMergeRules {
    */
   private def universalHorizontalSmushingStrategy(hardblank: Char, printDirection: PrintDirection): MergeStrategy =
     state => {
-      case (aChar, ' ')                          => Continue(aChar)
-      case (' ', bChar)                          => Continue(bChar)
-      case _ if skipSmushing(state)              => Stop
-      case (aChar, bChar) if bChar === hardblank => CurrentLast(aChar)
-      case (aChar, bChar) if aChar === hardblank => CurrentLast(bChar)
+      case (aChar, ' ') =>
+        Continue(aChar)
+      case (' ', bChar) =>
+        Continue(bChar)
+      case _ if skipSmushing(state) =>
+        Stop
+      case (aChar, bChar) if bChar === hardblank =>
+        CurrentLast(aChar)
+      case (aChar, bChar) if aChar === hardblank =>
+        CurrentLast(bChar)
       case (aChar, bChar) =>
         printDirection match {
           case PrintDirection.LeftToRight => CurrentLast(bChar)
@@ -80,9 +85,12 @@ private[figlet4s] object HorizontalMergeRules {
    */
   private def controlledHorizontalSmushingStrategy(hardblank: Char, rules: Seq[HorizontalSmushingRule]): MergeStrategy =
     state => {
-      case (aChar, ' ')             => Continue(aChar)
-      case (' ', bChar)             => Continue(bChar)
-      case _ if skipSmushing(state) => Stop
+      case (aChar, ' ') =>
+        Continue(aChar)
+      case (' ', bChar) =>
+        Continue(bChar)
+      case _ if skipSmushing(state) =>
+        Stop
       case (aChar, bChar) =>
         rules
           .map(rule2smushingStrategy(hardblank))
@@ -116,19 +124,22 @@ private[figlet4s] object HorizontalMergeRules {
    * Two sub-characters are smushed into a single sub-character if they are the same. This rule does not smush
    * hardblanks.
    */
-  private def equalCharacterSmushingRule(hardblank: Char): SmushingStrategy = { (a, b) =>
-    if (a === b && a =!= hardblank) Some(a) else None
+  private def equalCharacterSmushingRule(hardblank: Char): SmushingStrategy = {
+    (a, b) =>
+      if (a === b && a =!= hardblank) Some(a) else None
   }
 
   /**
    * An underscore ("_") will be replaced by any of: "|", "/", "\", "[", "]", "{", "}", "(", ")", "<" or ">".
    */
-  private def underscoreSmushingRule: SmushingStrategy = { (a, b) =>
-    val replaceWith = "|/\\[]{}()<>"
-    (a, b) match {
-      case ('_', _) if replaceWith.contains(b) => Some(b)
-      case (_, '_') if replaceWith.contains(a) => Some(a)
-      case _                                   => None
+  private def underscoreSmushingRule: SmushingStrategy = {
+    (a, b) => {
+      val replaceWith = "|/\\[]{}()<>"
+      (a, b) match {
+        case ('_', _) if replaceWith.contains(b) => Some(b)
+        case (_, '_') if replaceWith.contains(a) => Some(a)
+        case _                                   => None
+      }
     }
   }
 
@@ -136,14 +147,18 @@ private[figlet4s] object HorizontalMergeRules {
    * A hierarchy of six classes is used: "|", "/\", "[]", "{}", "()", and "<>". When two smushing sub-characters are
    * from different classes, the one from the latter class will be used.
    */
-  private def hierarchySmushingRule: SmushingStrategy = { (a, b) =>
-    val classes = Vector("|", "/\\", "[]", "{}", "()", "<>")
-    val aClass  = classes.indexWhere(_.contains(a))
-    val bClass  = classes.indexWhere(_.contains(b))
+  private def hierarchySmushingRule: SmushingStrategy = {
+    (a, b) => {
+      val classes = Vector("|", "/\\", "[]", "{}", "()", "<>")
+      val aClass  = classes.indexWhere(_.contains(a))
+      val bClass  = classes.indexWhere(_.contains(b))
 
-    if (aClass >= 0 && bClass >= 0 && aClass =!= bClass)
-      if (aClass > bClass) Some(a) else Some(b)
-    else None
+      if (aClass >= 0 && bClass >= 0 && aClass =!= bClass) {
+        if (aClass > bClass) Some(a) else Some(b)
+      } else {
+        None
+      }
+    }
   }
 
   /**
@@ -174,8 +189,9 @@ private[figlet4s] object HorizontalMergeRules {
   /**
    * Smushes two hardblanks together, replacing them with a single hardblank.
    */
-  private def hardblankSmushingRule(hardblank: Char): SmushingStrategy = { (a, b) =>
-    if (a === hardblank && a === b) Some(a) else None
+  private def hardblankSmushingRule(hardblank: Char): SmushingStrategy = {
+    (a, b) =>
+      if (a === hardblank && a === b) Some(a) else None
   }
 
 }

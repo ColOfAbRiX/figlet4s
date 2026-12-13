@@ -46,7 +46,10 @@ class RenderingDirectionSpecs extends AnyFlatSpec with Matchers {
     )
 
   private def renderedLines(figure: FIGure): Vector[String] =
-    figure.cleanLines.flatMap(_.value.map(_.trim)).toVector
+    figure
+      .cleanLines
+      .flatMap(_.value.map(_.trim))
+      .toVector
 
   //  Left-to-right rendering  //
 

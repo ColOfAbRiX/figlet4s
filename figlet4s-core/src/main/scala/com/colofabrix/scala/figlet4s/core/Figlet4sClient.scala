@@ -47,7 +47,7 @@ private[figlet4s] object Figlet4sClient {
    * Loads a FIGfont from file
    *
    * @tparam F A higher-kinded type for which there is a [[FigletSync]] instance
-   * @param path  The path of the font file to load. It can be a .flf file or a zipped file.
+   * @param path The path of the font file to load. It can be a .flf file or a zipped file.
    * @param codec The encoding of the file if textual
    * @return The FIGfont loaded from the specified path
    */
@@ -60,7 +60,7 @@ private[figlet4s] object Figlet4sClient {
    * Renders a given text as a FIGure
    *
    * @tparam F A higher-kinded type for which there is a [[FigletSync]] instance
-   * @param text    The text to render
+   * @param text The text to render
    * @param options The rendering options used to render the text
    * @return A FIGure representing the rendered text
    */
@@ -78,8 +78,11 @@ private[figlet4s] object Figlet4sClient {
         .onMalformedInput(java.nio.charset.CodingErrorAction.REPORT)
     }
 
-  private def createFIGfont[F[_]](file: File, source: BufferedSource)(
-      implicit F: FigletSync[F],
+  private def createFIGfont[F[_]](
+    file: File,
+    source: BufferedSource,
+  )(implicit
+    F: FigletSync[F],
   ): F[FigletResult[FIGfont]] =
     F.delay {
       FIGfont(file, source.getLines())

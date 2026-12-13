@@ -52,10 +52,14 @@ object HorizontalLayout extends Enum[HorizontalLayout] {
    * Converts the option HorizontalLayout into the FIGfont parameter HorizontalLayout
    */
   private[figlet4s] def toInternalLayout(font: FIGfont): HorizontalLayout => FontHorizontalLayout = {
-    case FontDefault        => font.settings.hLayout
-    case FullWidth          => FontHorizontalLayout.FullWidth
-    case HorizontalFitting  => FontHorizontalLayout.HorizontalFitting
-    case HorizontalSmushing => font.settings.hLayout
+    case FontDefault =>
+      font.settings.hLayout
+    case FullWidth =>
+      FontHorizontalLayout.FullWidth
+    case HorizontalFitting =>
+      FontHorizontalLayout.HorizontalFitting
+    case HorizontalSmushing =>
+      font.settings.hLayout
     case ForceHorizontalSmushing =>
       font.settings.hLayout match {
         case FontHorizontalLayout.ControlledSmushing(_) => font.settings.hLayout

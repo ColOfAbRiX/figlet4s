@@ -3,17 +3,17 @@ package com.colofabrix.scala.figlet4s.figfont
 /**
  * A FIGure that is a rendered String with a specific FIGfont and built from multiple FIGcharacters
  *
- * A FIGure cannot be instantiated directly as a case class but one must go through the factory methods defined
- * in the companion object [[FIGure$ FIGure]] that perform validation of the defining lines of the FIGure
+ * A FIGure cannot be instantiated directly as a case class but one must go through the factory methods defined in the
+ * companion object [[FIGure$ FIGure]] that perform validation of the defining lines of the FIGure
  *
- * @param font    The FIGfont used to render the FIGure
- * @param value   The String value rendered in the FIGure
+ * @param font The FIGfont used to render the FIGure
+ * @param value The String value rendered in the FIGure
  * @param columns The FIGure represented with a collection of columns
  */
 final case class FIGure private[figlet4s] (
-    font: FIGfont,
-    value: String,
-    columns: Seq[SubColumns],
+  font: FIGfont,
+  value: String,
+  columns: Seq[SubColumns],
 ) {
 
   private val hardblank =

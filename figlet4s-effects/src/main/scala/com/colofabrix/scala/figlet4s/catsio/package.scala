@@ -59,7 +59,6 @@ package object catsio extends FIGureMixin with OptionsBuilderMixin {
    */
   implicit private[catsio] val figletSyncIO: FigletSync[IO] =
     new FigletSync[IO] {
-
       def pure[A](a: A): IO[A] =
         IO.pure(a)
 
@@ -77,7 +76,6 @@ package object catsio extends FIGureMixin with OptionsBuilderMixin {
 
       def withResource[R <: AutoCloseable, A](acquire: => R)(use: R => IO[A]): IO[A] =
         Sync[IO].bracket(IO.blocking(acquire))(use)(resource => IO.blocking(resource.close()))
-
     }
 
   /**

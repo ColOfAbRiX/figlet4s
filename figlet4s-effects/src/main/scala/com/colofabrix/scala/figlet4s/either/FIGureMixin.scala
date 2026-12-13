@@ -13,9 +13,10 @@ private[either] trait FIGureMixin {
      *
      * @param f The function to applied to each displayable line
      */
-    def foreachLine[A](f: String => A): FigletEither[Unit] = Right {
-      self.cleanLines.foreach(_.foreach(f))
-    }
+    def foreachLine[A](f: String => A): FigletEither[Unit] =
+      Right {
+        self.cleanLines.foreach(_.foreach(f))
+      }
 
     /**
      * Print the FIGure to standard output

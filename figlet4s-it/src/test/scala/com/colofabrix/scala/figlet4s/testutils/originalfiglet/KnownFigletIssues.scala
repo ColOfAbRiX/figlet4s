@@ -31,13 +31,15 @@ object KnownFigletIssues {
   private lazy val dodgyFonts: Set[String] =
     tsvLines("known-figlet-issues/broken-fonts.tsv").map(_.takeWhile(_ != '|')).toSet
 
-  // Catalogue of the specific (font, layout, direction, justification) combinations for which the original figlet
-  // 2.2.5 aborts or emits nondeterministic garbage
+  // Catalogue of the specific (font, layout, direction, justification) combinations for which the original figlet 2.2.5
+  // aborts or emits nondeterministic garbage
   private lazy val disabledInputs: Set[(String, String, String, String)] =
-    tsvLines("known-figlet-issues/broken-inputs.tsv").map { line =>
-      val fields = line.split('|')
-      (fields(0), fields(1), fields(2), fields(3))
-    }.toSet
+    tsvLines("known-figlet-issues/broken-inputs.tsv")
+      .map { line =>
+        val fields = line.split('|')
+        (fields(0), fields(1), fields(2), fields(3))
+      }
+      .toSet
 
   private def tsvLines(resource: String): Vector[String] = {
     val source = scala.io.Source.fromResource(resource)

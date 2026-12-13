@@ -39,18 +39,15 @@ object OriginalFigletCli {
     FigletOutput(exit, out.toVector, err.mkString("\n"))
   }
 
-  private def figletLinesOrCrash(
-      options: RenderOptions,
-      text: String,
-      output: FigletOutput,
-  ): Vector[String] = {
+  private def figletLinesOrCrash(options: RenderOptions, text: String, output: FigletOutput): Vector[String] = {
     val reason =
-      if (output.exit != 0)
+      if (output.exit != 0) {
         Some(s"non-zero exit code ${output.exit}")
-      else if (output.stdout.exists(_.exists(c => c < ' ' || c > '~')))
+      } else if (output.stdout.exists(_.exists(c => c < ' ' || c > '~'))) {
         Some("control bytes or non-ASCII bytes in output")
-      else
+      } else {
         None
+      }
 
     reason.fold(output.stdout) { r =>
       throw new IllegalArgumentException(

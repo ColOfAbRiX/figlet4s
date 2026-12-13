@@ -7,25 +7,25 @@ import scala.util.matching.Regex
 /**
  * The definition of a single FIGlet character, part of a FIGfont, composed of SubLines.
  *
- * A FIGcharacter cannot be instantiated directly as a case class but one must go through the factory methods defined
- * in the companion object [[FIGcharacter$ FIGcharacter]] that perform validation of the defining lines of the character
+ * A FIGcharacter cannot be instantiated directly as a case class but one must go through the factory methods defined in
+ * the companion object [[FIGcharacter$ FIGcharacter]] that perform validation of the defining lines of the character
  *
- * @param fontId   The identifier code of the FIGfont where this FIGcharacter belongs
- * @param name     The name of the FIGcharacter, which is the Char that this FIGcharacter represents
- * @param lines    The strings composing the lines of the FIGcharacter
- * @param endmark  The character marking the end of a line in the definition of the FIGcharacter
- * @param width    The width of the FIGcharacter
- * @param comment  The comment of the FIGcharacter present only if it is not part of the required characters
+ * @param fontId The identifier code of the FIGfont where this FIGcharacter belongs
+ * @param name The name of the FIGcharacter, which is the Char that this FIGcharacter represents
+ * @param lines The strings composing the lines of the FIGcharacter
+ * @param endmark The character marking the end of a line in the definition of the FIGcharacter
+ * @param width The width of the FIGcharacter
+ * @param comment The comment of the FIGcharacter present only if it is not part of the required characters
  * @param position The line in the file where the FIGcharacter is defines
  */
 final case class FIGcharacter private[figlet4s] (
-    fontId: String,
-    name: Char,
-    lines: SubLines,
-    endmark: Char,
-    width: Int,
-    comment: Option[String],
-    position: Int,
+  fontId: String,
+  name: Char,
+  lines: SubLines,
+  endmark: Char,
+  width: Int,
+  comment: Option[String],
+  position: Int,
 ) {
 
   /** The strings composing the column of the FIGcharacter */
@@ -38,24 +38,24 @@ object FIGcharacter {
   /**
    * Creates a validated FIGcharacter checking for height and width of the given lines
    *
-   * @param fontId   The identifier code of the FIGfont where this FIGcharacter belongs
+   * @param fontId The identifier code of the FIGfont where this FIGcharacter belongs
    * @param maxWidth Maximum width that the FIGcharacter can have
-   * @param height   The height of the FIGcharacter that must be respected
-   * @param name     The name of the FIGcharacter, which is the Char that this FIGcharacter represents
-   * @param lines    The strings composing the lines of the FIGcharacter
-   * @param comment  The comment of the FIGcharacter present only if it is not part of the required characters
+   * @param height The height of the FIGcharacter that must be respected
+   * @param name The name of the FIGcharacter, which is the Char that this FIGcharacter represents
+   * @param lines The strings composing the lines of the FIGcharacter
+   * @param comment The comment of the FIGcharacter present only if it is not part of the required characters
    * @param position The line in the file where the FIGcharacter is defines
-   * @return A [[com.colofabrix.scala.figlet4s.FigletResult FigletResult]] containing the new FIGcharacter or a
-   *         list of errors occurred during the creation
+   * @return A [[com.colofabrix.scala.figlet4s.FigletResult FigletResult]] containing the new FIGcharacter or a list of
+   *         errors occurred during the creation
    */
   def apply(
-      fontId: String,
-      maxWidth: Int,
-      height: Int,
-      name: Char,
-      lines: SubLines,
-      comment: Option[String],
-      position: Int,
+    fontId: String,
+    maxWidth: Int,
+    height: Int,
+    name: Char,
+    lines: SubLines,
+    comment: Option[String],
+    position: Int,
   ): FigletResult[FIGcharacter] = {
     val maxWidthV =
       FigletResult.ensure(
@@ -91,22 +91,22 @@ object FIGcharacter {
   /**
    * Creates a validated FIGcharacter using a FIGheader to validate given lines
    *
-   * @param fontId   The identifier code of the FIGfont where this FIGcharacter belongs
-   * @param header   The FIGheader used to validate the lines
-   * @param name     The name of the FIGcharacter, which is the Char that this FIGcharacter represents
-   * @param lines    The strings composing the lines of the FIGcharacter
-   * @param comment  The comment of the FIGcharacter present only if it is not part of the required characters
+   * @param fontId The identifier code of the FIGfont where this FIGcharacter belongs
+   * @param header The FIGheader used to validate the lines
+   * @param name The name of the FIGcharacter, which is the Char that this FIGcharacter represents
+   * @param lines The strings composing the lines of the FIGcharacter
+   * @param comment The comment of the FIGcharacter present only if it is not part of the required characters
    * @param position The line in the file where the FIGcharacter is defines
-   * @return A [[com.colofabrix.scala.figlet4s.FigletResult FigletResult]] containing the new FIGcharacter or a
-   *         list of errors occurred during the creation
+   * @return A [[com.colofabrix.scala.figlet4s.FigletResult FigletResult]] containing the new FIGcharacter or a list of
+   *         errors occurred during the creation
    */
   def apply(
-      fontId: String,
-      header: FIGheader,
-      name: Char,
-      lines: SubLines,
-      comment: Option[String],
-      position: Int,
+    fontId: String,
+    header: FIGheader,
+    name: Char,
+    lines: SubLines,
+    comment: Option[String],
+    position: Int,
   ): FigletResult[FIGcharacter] =
     apply(fontId, header.maxLength, header.height, name, lines, comment, position)
 
@@ -133,16 +133,17 @@ object FIGcharacter {
         ),
       )
 
-    val chosenEndmarkV = extractedEndmarksV.andThen { extractedEndmarks =>
-      FigletResult.ensure(
-        extractedEndmarks.size === 1,
-        extractedEndmarks.headOption,
-        FIGcharacterError(
-          s"Multiple endmarks found for character '$name' defined at line ${position + 1}, " +
-          s"only one endmark character is allowed: ${linesTerminations.mkString("(", ", ", ")")}",
-        ),
-      )
-    }
+    val chosenEndmarkV =
+      extractedEndmarksV.andThen { extractedEndmarks =>
+        FigletResult.ensure(
+          extractedEndmarks.size === 1,
+          extractedEndmarks.headOption,
+          FIGcharacterError(
+            s"Multiple endmarks found for character '$name' defined at line ${position + 1}, " +
+            s"only one endmark character is allowed: ${linesTerminations.mkString("(", ", ", ")")}",
+          ),
+        )
+      }
 
     chosenEndmarkV.andThen {
       _.toValid(FIGcharacterError(s"Can't determine endmark for character '$name' defined at line ${position + 1}"))
@@ -150,8 +151,8 @@ object FIGcharacter {
   }
 
   /**
-   * Removes all consecutive endmarks from the end of each line, eliminating the whole
-   * terminating block like the original FIGlet does
+   * Removes all consecutive endmarks from the end of each line, eliminating the whole terminating block like the
+   * original FIGlet does
    */
   private def cleanLines(lines: SubLines)(endmark: Char): FigletResult[SubLines] = {
     val find = Regex.quote(endmark.toString) + "+$"
@@ -163,9 +164,9 @@ object FIGcharacter {
    */
   private def validateWidth(name: Char, maxLength: Int, position: Int)(cleanLines: SubLines): FigletResult[Int] = {
     val allLinesWidth = cleanLines.value.map(_.length).toSet
-    if (maxLength <= 0)
+    if (maxLength <= 0) {
       FIGcharacterError(s"The argument 'maxLength' must be greater than zero: $maxLength").invalid
-    else
+    } else {
       allLinesWidth
         .headOption
         .filter(_ => allLinesWidth.size === 1)
@@ -179,20 +180,22 @@ object FIGcharacter {
           if (width <= maxLength) width.valid
           else FIGcharacterError(s"""Maximum character width exceeded at line ${position + 1}""").invalid
         }
+    }
   }
 
   /**
    * Validates the height of each line
    */
   private def validateHeight(name: Char, position: Int, height: Int)(cleanLines: SubLines): FigletResult[Int] =
-    if (height <= 0)
+    if (height <= 0) {
       FIGcharacterError(s"The argument 'height' must be greater than zero: $height").invalid
-    else if (cleanLines.value.size === height)
+    } else if (cleanLines.value.size === height) {
       height.valid
-    else
+    } else {
       FIGcharacterError(
         s"The character '$name' defined at line ${position + 1} doesn't respect the specified " +
         s"height of $height",
       ).invalid
+    }
 
 }

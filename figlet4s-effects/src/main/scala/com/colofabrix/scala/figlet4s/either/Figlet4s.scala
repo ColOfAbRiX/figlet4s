@@ -35,7 +35,7 @@ object Figlet4s extends Figlet4sAPI[FigletEither] {
   /**
    * Loads a FIGfont from file
    *
-   * @param path  The path of the font file to load. It can be a .flf file or a zipped file.
+   * @param path The path of the font file to load. It can be a .flf file or a zipped file.
    * @param encoding The codec of the file if textual. If it is a zipped file it will be ignored
    * @return The FIGfont loaded from the specified path
    */
@@ -47,7 +47,7 @@ object Figlet4s extends Figlet4sAPI[FigletEither] {
   /**
    * Renders a given text as a FIGure
    *
-   * @param text    The text to render
+   * @param text The text to render
    * @param options The rendering options used to render the text
    * @return A FIGure representing the rendered text
    */

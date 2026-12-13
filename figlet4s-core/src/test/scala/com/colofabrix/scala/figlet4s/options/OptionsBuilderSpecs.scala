@@ -17,12 +17,15 @@ class OptionsBuilderSpecs extends AnyFlatSpec with Matchers {
 
   it should "use the last set text" in {
     val expected = "William Shakespeare"
-    val computed = Figlet4s
-      .builder("All the world’s a stage, and all the men and women merely players.")
-      .text("They have their exits and their entrances; And one man in his time plays many parts.")
-      .text(expected)
-      .render()
-      .value
+    
+    val computed =
+      Figlet4s
+        .builder("All the world’s a stage, and all the men and women merely players.")
+        .text("They have their exits and their entrances; And one man in his time plays many parts.")
+        .text(expected)
+        .render()
+        .value
+        
     computed should equal(expected)
   }
 
@@ -42,14 +45,17 @@ class OptionsBuilderSpecs extends AnyFlatSpec with Matchers {
 
   it should "use the last font set" in {
     val expected = "alligator"
-    val computed = Figlet4s
-      .builder()
-      .withInternalFont("shadow")
-      .defaultFont()
-      .withInternalFont(expected)
-      .options
-      .font
-      .name
+    
+    val computed =
+      Figlet4s
+        .builder()
+        .withInternalFont("shadow")
+        .defaultFont()
+        .withInternalFont(expected)
+        .options
+        .font
+        .name
+        
     computed should equal(expected)
   }
 
@@ -77,13 +83,16 @@ class OptionsBuilderSpecs extends AnyFlatSpec with Matchers {
 
   it should "use the last set horizontal layout" in {
     val expected = HorizontalLayout.HorizontalFitting
-    val computed = Figlet4s
-      .builder()
-      .withHorizontalLayout(HorizontalLayout.HorizontalSmushing)
-      .defaultHorizontalLayout()
-      .withHorizontalLayout(expected)
-      .options
-      .horizontalLayout
+    
+    val computed =
+      Figlet4s
+        .builder()
+        .withHorizontalLayout(HorizontalLayout.HorizontalSmushing)
+        .defaultHorizontalLayout()
+        .withHorizontalLayout(expected)
+        .options
+        .horizontalLayout
+        
     computed should equal(expected)
   }
 
@@ -103,13 +112,16 @@ class OptionsBuilderSpecs extends AnyFlatSpec with Matchers {
 
   it should "use the last set MaxWidth" in {
     val expected = 42
-    val computed = Figlet4s
-      .builder()
-      .withMaxWidth(120)
-      .defaultMaxWidth()
-      .withMaxWidth(expected)
-      .options
-      .maxWidth
+    
+    val computed =
+      Figlet4s
+        .builder()
+        .withMaxWidth(120)
+        .defaultMaxWidth()
+        .withMaxWidth(expected)
+        .options
+        .maxWidth
+        
     computed should equal(expected)
   }
 
@@ -129,23 +141,27 @@ class OptionsBuilderSpecs extends AnyFlatSpec with Matchers {
 
   it should "use the last set justification" in {
     val expected = Justification.Center
-    val computed = Figlet4s
-      .builder()
-      .withJustification(Justification.FlushRight)
-      .defaultJustification()
-      .withJustification(expected)
-      .options
-      .justification
+    
+    val computed =
+      Figlet4s
+        .builder()
+        .withJustification(Justification.FlushRight)
+        .defaultJustification()
+        .withJustification(expected)
+        .options
+        .justification
+        
     computed should equal(expected)
   }
 
   it should "reset the justification without touching the print direction" in {
-    val builder = Figlet4s
-      .builder()
-      .withJustification(Justification.Center)
-      .withPrintDirection(PrintDirection.LeftToRight)
-      .defaultJustification()
-      .options
+    val builder =
+      Figlet4s
+        .builder()
+        .withJustification(Justification.Center)
+        .withPrintDirection(PrintDirection.LeftToRight)
+        .defaultJustification()
+        .options
 
     val justification    = builder.justification
     val printDirection   = builder.printDirection
@@ -171,13 +187,16 @@ class OptionsBuilderSpecs extends AnyFlatSpec with Matchers {
 
   it should "use the last set PrintDirection" in {
     val expected = PrintDirection.RightToLeft
-    val computed = Figlet4s
-      .builder()
-      .withPrintDirection(PrintDirection.LeftToRight)
-      .defaultPrintDirection()
-      .withPrintDirection(expected)
-      .options
-      .printDirection
+    
+    val computed =
+      Figlet4s
+        .builder()
+        .withPrintDirection(PrintDirection.LeftToRight)
+        .defaultPrintDirection()
+        .withPrintDirection(expected)
+        .options
+        .printDirection
+        
     computed should equal(expected)
   }
 

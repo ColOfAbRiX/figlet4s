@@ -15,12 +15,13 @@ import org.scalatest.matchers.should._
 class FIGfontParametersSpecs extends AnyFlatSpec with Matchers {
 
   "PrintDirection.fromHeader" should "return the correct values for every input value" in new HeaderScope {
-    val tests = Seq(
-      // Header's print direction -> Font's print direction
-      Some(HPD.LeftToRight) -> PrintDirection.LeftToRight,
-      Some(HPD.RightToLeft) -> PrintDirection.RightToLeft,
-      None                  -> PrintDirection.LeftToRight,
-    )
+    val tests =
+      Seq(
+        // Header's print direction -> Font's print direction
+        Some(HPD.LeftToRight) -> PrintDirection.LeftToRight,
+        Some(HPD.RightToLeft) -> PrintDirection.RightToLeft,
+        None                  -> PrintDirection.LeftToRight,
+      )
 
     // Making sure we are covering all input and all output values
     tests.map(_._1).toSet should have size 3
@@ -35,17 +36,18 @@ class FIGfontParametersSpecs extends AnyFlatSpec with Matchers {
   }
 
   "HorizontalLayout.fromOldLayout" should "return the correct values for every input value" in new HeaderScope {
-    val tests = Seq(
-      // Header's old layout            -> Font's horizontal layout
-      Vector(OL.FullWidth)              -> HL.FullWidth,
-      Vector(OL.HorizontalFitting)      -> HL.HorizontalFitting,
-      Vector(OL.EqualCharacterSmushing) -> HL.ControlledSmushing(Vector(HSR.EqualCharacter)),
-      Vector(OL.UnderscoreSmushing)     -> HL.ControlledSmushing(Vector(HSR.Underscore)),
-      Vector(OL.HierarchySmushing)      -> HL.ControlledSmushing(Vector(HSR.Hierarchy)),
-      Vector(OL.OppositePairSmushing)   -> HL.ControlledSmushing(Vector(HSR.OppositePair)),
-      Vector(OL.BigXSmushing)           -> HL.ControlledSmushing(Vector(HSR.BigX)),
-      Vector(OL.HardblankSmushing)      -> HL.UniversalSmushing,
-    )
+    val tests =
+      Seq(
+        // Header's old layout            -> Font's horizontal layout
+        Vector(OL.FullWidth)              -> HL.FullWidth,
+        Vector(OL.HorizontalFitting)      -> HL.HorizontalFitting,
+        Vector(OL.EqualCharacterSmushing) -> HL.ControlledSmushing(Vector(HSR.EqualCharacter)),
+        Vector(OL.UnderscoreSmushing)     -> HL.ControlledSmushing(Vector(HSR.Underscore)),
+        Vector(OL.HierarchySmushing)      -> HL.ControlledSmushing(Vector(HSR.Hierarchy)),
+        Vector(OL.OppositePairSmushing)   -> HL.ControlledSmushing(Vector(HSR.OppositePair)),
+        Vector(OL.BigXSmushing)           -> HL.ControlledSmushing(Vector(HSR.BigX)),
+        Vector(OL.HardblankSmushing)      -> HL.UniversalSmushing,
+      )
 
     // Making sure we are covering all input and all output values
     tests.map(_._1).toSet should have size 8
@@ -87,7 +89,7 @@ class FIGfontParametersSpecs extends AnyFlatSpec with Matchers {
   }
 
   "HorizontalLayout.fromFullLayout" should "return the correct values for every input value" in new HeaderScope {
-    // format: off
+    // dixtra: off
     val tests = Seq(
       // Header's full layout                                                  -> Font's horizontal layout
       None                                                                     -> None,
@@ -101,7 +103,7 @@ class FIGfontParametersSpecs extends AnyFlatSpec with Matchers {
       Some(Vector(FL.HorizontalSmushing, FL.BigXHorizontalSmushing))           -> Some(HL.ControlledSmushing(Vector(HSR.BigX))),
       Some(Vector(FL.HorizontalSmushing, FL.HardblankHorizontalSmushing))      -> Some(HL.ControlledSmushing(Vector(HSR.Hardblank))),
     )
-    // format: on
+    // dixtra: on
 
     // Making sure we are covering all input and all output values
     tests.map(_._1).toSet should have size 10
@@ -125,11 +127,14 @@ class FIGfontParametersSpecs extends AnyFlatSpec with Matchers {
   }
 
   "HorizontalLayout.fromHeader" should "values from fullLayout when present" in new HeaderScope {
-    val newHeader = header
-      .toFIGheader.value.copy(
-        oldLayout = Vector(OL.FullWidth),
-        fullLayout = Some(Vector(FL.HorizontalFitting)),
-      )
+    val newHeader =
+      header
+        .toFIGheader
+        .value
+        .copy(
+          oldLayout = Vector(OL.FullWidth),
+          fullLayout = Some(Vector(FL.HorizontalFitting)),
+        )
     val computed = adaptError(HL.fromHeader(newHeader))
     val expected = HL.HorizontalFitting
     computed should be(valid)
@@ -137,11 +142,14 @@ class FIGfontParametersSpecs extends AnyFlatSpec with Matchers {
   }
 
   it should "return values from oldLayout when fullLayout not present" in new HeaderScope {
-    val newHeader = header
-      .toFIGheader.value.copy(
-        oldLayout = Vector(OL.FullWidth),
-        fullLayout = None,
-      )
+    val newHeader =
+      header
+        .toFIGheader
+        .value
+        .copy(
+          oldLayout = Vector(OL.FullWidth),
+          fullLayout = None,
+        )
     val computed = adaptError(HL.fromHeader(newHeader))
     val expected = HL.FullWidth
     computed should be(valid)
@@ -149,7 +157,7 @@ class FIGfontParametersSpecs extends AnyFlatSpec with Matchers {
   }
 
   "VerticalLayout.fromHeader" should "return the correct values for every input value" in new HeaderScope {
-    // format: off
+    // dixtra: off
     val tests = Seq(
       // Header's full layout                                              -> Font's vertical layout
       None                                                                 -> VL.FullHeight,
@@ -162,7 +170,7 @@ class FIGfontParametersSpecs extends AnyFlatSpec with Matchers {
       Some(Vector(FL.VerticalSmushing, FL.HorizontalLineVerticalSmushing)) -> VL.ControlledSmushing(Vector(VSR.HorizontalLine)),
       Some(Vector(FL.VerticalSmushing, FL.VerticalLineSupersmushing))      -> VL.ControlledSmushing(Vector(VSR.VerticalLineSupersmushing)),
     )
-    // format: on
+    // dixtra: on
 
     // Making sure we are covering all input and all output values
     tests.map(_._1).toSet should have size 9

@@ -38,8 +38,12 @@ private[figlet4s] object FontFileReader {
   /**
    * Reads a font file from the internal library resources (files or JAR).
    */
-  def readInternal[F[_], A](path: String, codec: Codec)(f: (File, BufferedSource) => F[A])(
-      implicit F: FigletSync[F],
+  def readInternal[F[_], A](
+    path: String,
+    codec: Codec,
+  )(f: (File, BufferedSource) => F[A],
+  )(implicit
+    F: FigletSync[F],
   ): F[A] =
     F.withResource(acquireFontBytes(path)) { h =>
       h.bytes match {
@@ -56,8 +60,11 @@ private[figlet4s] object FontFileReader {
 
   //  Support  //
 
-  private def sourceAsInputStream[F[_]](bytes: Array[Byte], codec: Codec)(
-      implicit F: FigletSync[F],
+  private def sourceAsInputStream[F[_]](
+    bytes: Array[Byte],
+    codec: Codec,
+  )(implicit
+    F: FigletSync[F],
   ): F[BufferedSource] =
     F.delay {
       implicit val actualCodec: Codec = if (isValidUtf8(bytes)) Codec.UTF8 else codec
@@ -66,8 +73,12 @@ private[figlet4s] object FontFileReader {
       tapSource(byteSource)
     }
 
-  private[core] def read[F[_], A](bif: => BufferedInputStream, codec: Codec)(f: BufferedSource => F[A])(
-      implicit F: FigletSync[F],
+  private[core] def read[F[_], A](
+    bif: => BufferedInputStream,
+    codec: Codec,
+  )(f: BufferedSource => F[A],
+  )(implicit
+    F: FigletSync[F],
   ): F[A] = {
     F.withResource(bif) { inputStream =>
       implicit val c: Codec = codec
@@ -89,8 +100,11 @@ private[figlet4s] object FontFileReader {
   private def acquireFontBytes(path: String): BytesHolder =
     BytesHolder {
       Option(this.getClass.getClassLoader.getResourceAsStream(path)).map { is =>
-        try is.readAllBytes()
-        finally is.close()
+        try {
+          is.readAllBytes()
+        } finally {
+          is.close()
+        }
       }
     }
 
@@ -98,7 +112,8 @@ private[figlet4s] object FontFileReader {
     try {
       val decoder =
         Codec
-          .UTF8.decoder
+          .UTF8
+          .decoder
           .onMalformedInput(CodingErrorAction.REPORT)
           .onUnmappableCharacter(CodingErrorAction.REPORT)
       val _ = decoder.decode(ByteBuffer.wrap(bytes))
@@ -142,10 +157,11 @@ private[figlet4s] object FontFileReader {
     }
 
   // See: https://www.wikiwand.com/en/List_of_file_signatures
-  private val zipMagicBytes: List[List[Byte]] = List(
-    List(0x50, 0x4b, 0x03, 0x04),
-    List(0x50, 0x4b, 0x05, 0x06), // Empty archive
-    List(0x50, 0x4b, 0x07, 0x08), // Spanned archive
-  )
+  private val zipMagicBytes: List[List[Byte]] =
+    List(
+      List(0x50, 0x4b, 0x03, 0x04),
+      List(0x50, 0x4b, 0x05, 0x06), // Empty archive
+      List(0x50, 0x4b, 0x07, 0x08), // Spanned archive
+    )
 
 }

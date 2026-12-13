@@ -67,7 +67,6 @@ package object unsafe extends OptionsBuilderMixin with FIGureMixin {
    */
   implicit private[figlet4s] val figletSyncId: FigletSync[Id] =
     new FigletSync[Id] {
-
       def pure[A](a: A): Id[A] =
         a
 
@@ -82,8 +81,11 @@ package object unsafe extends OptionsBuilderMixin with FIGureMixin {
         throw e
 
       def handleErrorWith[A](fa: Id[A])(f: Throwable => Id[A]): Id[A] =
-        try fa
-        catch { case e: Throwable => f(e) }
+        try {
+          fa
+        } catch {
+          case e: Throwable => f(e)
+        }
 
       @SuppressWarnings(Array("org.wartremover.warts.Throw", "org.wartremover.warts.Var"))
       def withResource[R <: AutoCloseable, A](acquire: => R)(use: R => Id[A]): Id[A] = {
@@ -120,7 +122,6 @@ package object unsafe extends OptionsBuilderMixin with FIGureMixin {
             value
         }
       }
-
     }
 
 }

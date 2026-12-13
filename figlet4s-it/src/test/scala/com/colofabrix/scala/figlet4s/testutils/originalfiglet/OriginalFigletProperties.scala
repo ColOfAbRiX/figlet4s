@@ -12,8 +12,9 @@ object OriginalFigletProperties {
     5
 
   def run(
-      testData: TestRenderOptions,
-  )(f: TestRenderOptions => IO[Unit]): IO[(TestRenderOptions, Either[Throwable, Unit])] = {
+    testData: TestRenderOptions,
+  )(f: TestRenderOptions => IO[Unit],
+  ): IO[(TestRenderOptions, Either[Throwable, Unit])] = {
     val generator =
       OriginalFigletTexts.generator.map { text =>
         testData.copy(renderText = text)

@@ -7,10 +7,11 @@ import com.colofabrix.scala.figlet4s.testutils._
 import org.scalatest.flatspec._
 import org.scalatest.matchers.should._
 
-/** Regression test for the nvscript right-to-left rendering, which the original figlet 2.2.5 renders
-  * incorrectly: it wraps texts near the output-width boundary and replaces rows with blank lines or
-  * garbles them. The comparison ignores the blank rows figlet spuriously emits.
-  */
+/**
+ * Regression test for the nvscript right-to-left rendering, which the original figlet 2.2.5 renders incorrectly: it
+ * wraps texts near the output-width boundary and replaces rows with blank lines or garbles them. The comparison ignores
+ * the blank rows figlet spuriously emits.
+ */
 class UnsafeFiglet4sRegressionSpecs extends AnyFlatSpec with Matchers with Figlet4sMatchers with OriginalFigletTesting {
 
   private val brokenText      = "&* aOqO,w#RgZF*OX-R%"
