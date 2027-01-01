@@ -11,7 +11,7 @@ object Dependencies {
 
   //  Libraries  //
 
-  lazy val CatsEffectVersion = "3.7.1"
+  lazy val CatsEffectVersion = "3.7.2"
   lazy val CatsVersion       = "2.13.0"
   lazy val EnumeratumVersion = "1.9.9"
 
